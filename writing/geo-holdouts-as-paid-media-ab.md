@@ -6,9 +6,9 @@
 
 You cannot randomly assign a user into "saw the ad" and "did not see the ad" without cooperation from every ad platform the user touches. The platforms will not cooperate. Even if they did, cross-device journeys would leak treatment across arms, and post-ATT on iOS there is no stable identifier to randomise on in the first place.
 
-So you randomise the geography instead. Pick a set of DMAs (or countries, or cities — the unit just has to be targetable in the ad platform). Randomly assign some to "treatment" (campaign runs) and some to "holdout" (campaign paused). Measure the outcome. The lift is the ATT.
+So you randomise the geography instead. Pick a set of DMAs (or countries, or cities; the unit just has to be targetable in the ad platform). Randomly assign some to "treatment" (campaign runs) and some to "holdout" (campaign paused). Measure the outcome. The lift is the ATT.
 
-This is a cluster-randomised trial. It is the cleanest thing a paid-media team can run, and it is dramatically underused, because pausing a campaign across half of your DMAs feels — to the marketer who commissioned it — like leaving money on the table. Occasionally it is. More often the money was already being left somewhere, and the test is how you find out.
+This is a cluster-randomised trial. It is the cleanest thing a paid-media team can run, and it is dramatically underused, because pausing a campaign across half of your DMAs feels like leaving money on the table to the marketer who commissioned it. Occasionally it is. More often the money was already being left somewhere, and the test is how you find out.
 
 ## The numbers you actually need before you commit
 
@@ -26,11 +26,11 @@ where $W$ is the number of post weeks. For a productivity SaaS with 40 DMAs spli
 
 The campaign has been running for six months across all 210 DMAs. You were not in the room when it launched. You cannot rewind and add a holdout arm. You still need a measurement.
 
-Abadie, Diamond, Hainmueller (2010) gives you a way. Let the treated unit be a specific DMA (or a group of them). Build a *synthetic control* as a convex combination of donor DMAs whose weights minimise the pre-period outcome gap. The constraint is a unit simplex — weights non-negative and summing to one. Solve with SLSQP. The post-period gap between the treated and synthetic unit is the ATT estimate.
+Abadie, Diamond, Hainmueller (2010) gives you a way. Let the treated unit be a specific DMA (or a group of them). Build a *synthetic control* as a convex combination of donor DMAs whose weights minimise the pre-period outcome gap. The constraint is a unit simplex: weights non-negative and summing to one. Solve with SLSQP. The post-period gap between the treated and synthetic unit is the ATT estimate.
 
-The case-01 reproducer runs this on a 36-DMA donor pool with 12 treated DMAs over 12 pre / 12 post weeks and a true lift of 8%. On seed 0 it returns ATT = +44.91 per DMA-week (+9.6%), with donor weights concentrated on dma_04 (0.31), dma_35 (0.30) and dma_07 (0.15). Placebo-in-space — running the same synthetic-control fit on every donor DMA as a pseudo-treatment — yields an empirical p-value of 0.025.
+The case-01 reproducer runs this on a 36-DMA donor pool with 12 treated DMAs over 12 pre / 12 post weeks and a true lift of 8%. On seed 0 it returns ATT = +44.91 per DMA-week (+9.6%), with donor weights concentrated on dma_04 (0.31), dma_35 (0.30) and dma_07 (0.15). Placebo-in-space inference, which runs the same synthetic-control fit on every donor DMA as a pseudo-treatment, yields an empirical p-value of 0.025.
 
-Two things to notice. First, the point estimate overshoots the truth (9.6% vs 8%) by more than the simulation's nominal noise; placebo p-values from a donor pool that small are lumpy, and a single test with 12 treated DMAs is noisier than the MDE formula above suggests. Second, the donor weights are sparse — two DMAs carry 60% of the synthetic. This is the method being honest: it found two donors that look like the treated unit pre-period, and it is betting on them post-period. If one of those two donors catches an idiosyncratic shock, the ATT is wrong. Worth knowing.
+Two things to notice. First, the point estimate overshoots the truth (9.6% vs 8%) by more than the simulation's nominal noise; placebo p-values from a donor pool that small are lumpy, and a single test with 12 treated DMAs is noisier than the MDE formula above suggests. Second, the donor weights are sparse: two DMAs carry 60% of the synthetic. This is the method being honest: it found two donors that look like the treated unit pre-period, and it is betting on them post-period. If one of those two donors catches an idiosyncratic shock, the ATT is wrong. Worth knowing.
 
 ## When geo beats MMM and when it doesn't
 
@@ -53,4 +53,4 @@ The reflex in most organisations is to treat "we can't randomise users" as the e
 
 ---
 
-*Code and references: [case 01 — geo lift](https://github.com/wavde/paid-media-playbook/tree/main/case-studies/01-geo-lift) · Abadie, Diamond, Hainmueller (2010) · Doudchenko & Imbens (2016) · companion synthetic-control case in [causal-inference-playbook](https://github.com/wavde/causal-inference-playbook/tree/main/case-studies/02-synthetic-control)*
+*Code and references: [case 01: geo lift](https://github.com/wavde/paid-media-playbook/tree/main/case-studies/01-geo-lift) · Abadie, Diamond, Hainmueller (2010) · Doudchenko & Imbens (2016) · companion synthetic-control case in [causal-inference-playbook](https://github.com/wavde/causal-inference-playbook/tree/main/case-studies/02-synthetic-control)*

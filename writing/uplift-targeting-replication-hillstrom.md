@@ -79,7 +79,7 @@ These are explanations, not tested claims. Two datasets can show that loop 6's f
 ## What would change my mind
 
 - **A third and fourth randomized dataset that line up with Criteo** rather than Hillstrom. That would suggest Hillstrom is the unusual case (small, existing customers only, a single e-mail).
-- **A stronger uplift learner that clearly beats propensity on Hillstrom visits** by more than the bootstrap SEs (about 2 points of share at 10–20% reach).
+- **A stronger uplift learner that clearly beats propensity on Hillstrom visits** by more than the bootstrap SEs (about 2 points of share at 10-20% reach).
 
 ## The decision rule
 

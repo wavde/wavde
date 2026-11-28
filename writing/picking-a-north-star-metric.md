@@ -53,7 +53,7 @@ Choose `N` empirically: the threshold where the retention curve starts to flatte
 
 A north-star metric is not a permanent choice. Products change. DAU stops capturing value when the product gets quieter on purpose. Hours consumed stops capturing value when the format shifts to short-form. Paid conversion stops capturing value when the free tier becomes the acquisition channel.
 
-The job is not to pick the right metric once. It is to notice when the failure mode that was accepted has started to cost more than the signal the metric still provides, and to swap it. That is a recurring conversation, not a one-time decision.
+Picking the metric is a recurring conversation. The job is to notice when the failure mode that was accepted has started to cost more than the signal the metric still provides, and then to swap it.
 
 ---
 

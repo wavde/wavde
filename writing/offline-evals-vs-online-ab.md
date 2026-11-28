@@ -10,7 +10,7 @@ Use an offline LLM eval to decide **what to test online**, not whether to ship. 
 - If the candidate changes how its outputs look, correct the judge with human labels drawn at random from the eval set (PPI++).
 - Make the final ship decision on an online A/B with guardrails. Some costs only exist online.
 
-The reason, from a simulation with known ground truth: a candidate that helps coding prompts and hurts chat prompts has a negative effect on live traffic. The raw offline eval ships it in **100%** of replications, and the reweighted readouts ship it in **0–1%**. A candidate that adds latency also hurts live traffic. No offline readout ever stops it, while the online test stops it in **96%**.
+The reason, from a simulation with known ground truth: a candidate that helps coding prompts and hurts chat prompts has a negative effect on live traffic. The raw offline eval ships it in **100%** of replications, and the reweighted readouts ship it in **0-1%**. A candidate that adds latency also hurts live traffic. No offline readout ever stops it, while the online test stops it in **96%**.
 
 ## The decision
 
@@ -66,11 +66,11 @@ Each correction trades power for protection. On a real, aligned win, the raw rea
 Two things stand out.
 
 - **A bigger eval set makes the raw readout more confident, not more correct.** At 20,000 prompts it ships the real win 99% of the time and the harmful change 100% of the time.
-- **PPI++ power stops growing at about 21–23%,** because it is capped by the 1,000 human labels, not by the number of prompts. This is the same binding constraint as in the LLM-as-judge loop.
+- **PPI++ power stops growing at about 21-23%,** because it is capped by the 1,000 human labels, not by the number of prompts. This is the same binding constraint as in the LLM-as-judge loop.
 
 Reweighting costs power here because chat is 70% of traffic but only 20% of the eval set, so the reweighted estimate leans on the smallest sample. This follows from the post-stratification variance, but the simulation didn't test the remedy: if the eval set is sampled to match the traffic mix, reweighting costs almost nothing.
 
-The offline readouts are also weak at detecting harm. In the mix-shift scenario they correctly decline to ship B, but they stop it in only 6–8% of replications. "The offline eval didn't flag a problem" is not evidence that there isn't one.
+The offline readouts are also weak at detecting harm. In the mix-shift scenario they correctly decline to ship B, but they stop it in only 6-8% of replications. "The offline eval didn't flag a problem" is not evidence that there isn't one.
 
 ## Assumptions and limitations
 

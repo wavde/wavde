@@ -57,4 +57,4 @@ LTA is not a neutral reporting choice; it is a *model* with a known directional 
 
 ---
 
-*Code and references: [case 02 — MTA comparison](https://github.com/wavde/paid-media-playbook/tree/main/case-studies/02-mta-comparison) · Anderl, Becker, von Wangenheim, Schumann (2016) · Shao & Li (2011) · Shapley (1953)*
+*Code and references: [case 02: MTA comparison](https://github.com/wavde/paid-media-playbook/tree/main/case-studies/02-mta-comparison) · Anderl, Becker, von Wangenheim, Schumann (2016) · Shao & Li (2011) · Shapley (1953)*

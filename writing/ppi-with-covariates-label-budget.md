@@ -55,7 +55,7 @@ At 20,000 judged units and 500 labels per arm, with judge accuracy 0.85 and a co
 | PPI++ | +0.0300 | 0.0227 (0.0225) | 0.268 (0.266) |
 | PPI++ + covariate | +0.0300 | 0.0207 (0.0208) | 0.316 (0.302) |
 
-With no true effect, coverage is 0.954–0.956 and Type-I error 0.044–0.046. With a judge 5 points more lenient on treatment, the PPI++ rows show Type-I error of 0.060–0.063. The human-labels-only row on the same draws shows 0.056, even though it doesn't use the judge at all. So the excess, about 2.6 Monte Carlo SEs, is in the draws, not leakage from the judge.
+With no true effect, coverage is 0.954-0.956 and Type-I error 0.044-0.046. With a judge 5 points more lenient on treatment, the PPI++ rows show Type-I error of 0.060-0.063. The human-labels-only row on the same draws shows 0.056, even though it doesn't use the judge at all. So the excess, about 2.6 Monte Carlo SEs, is in the draws, not leakage from the judge.
 
 ## Why the gains don't add up
 
@@ -81,7 +81,7 @@ A better judge is the bigger lever, as long as it can be had.
 ## When it stops helping
 
 - **Labels are a large share of the arm.** At judge accuracy 0.85 and covariate R² 0.25, adding the covariate saves 15% at 100,000 judged units per arm and 14% at 20,000, but only 5% at 5,000. With 5,000 units, PPI++ already needs 3,561 labels, 71% of the arm, so there are few unlabeled units left to borrow strength from.
-- **The judge is already strong.** See the table above: 2–16% at 0.95 accuracy.
+- **The judge is already strong.** See the table above: 2-16% at 0.95 accuracy.
 - **Very small label budgets.** Each control variate is one more weight estimated from the labeled units. At 30 labels per arm, coverage is 0.934 for PPI++ and 0.923 with the covariate. By 100 labels they are 0.952 and 0.944, and by 300 they are 0.952 and 0.949.
 
 ## Assumptions and limitations
@@ -103,7 +103,7 @@ A better judge is the bigger lever, as long as it can be had.
 1. **Add any pre-treatment covariate you have to PPI++.** It can't add bias, and it lowers the label budget by roughly the share of quality it explains beyond the judge.
 2. **Size the label budget from the combined R² of judge and covariate.** Don't add the two R² values: 0.48 plus 0.25 gave 0.557 here.
 3. **If the judge can be improved, do that first.** Going from 85% to 95% accuracy roughly halved the budget or better in every column of the grid. No covariate in the grid did as much.
-4. **Below about 100 labels per arm, expect coverage below 95%** whether or not you add the covariate (0.923–0.934 at 30 labels). Plan a larger label budget instead of relying on the extra control variate.
+4. **Below about 100 labels per arm, expect coverage below 95%** whether or not you add the covariate (0.923-0.934 at 30 labels). Plan a larger label budget instead of relying on the extra control variate.
 
 ---
 

@@ -38,7 +38,7 @@ With zero configuration, Chronos-Bolt beats seasonal-naive by 13.9% on UK and 35
 
 The UK average hides where the gap comes from. In five of six folds the two models are within 0.05 MASE of each other. Excluding the last fold, both average about 0.68. The last fold, 12 November to 9 December 2011, is the Christmas ramp. There SARIMA scores 1.041, the tuned SARIMA 1.031, and Chronos-Bolt 1.301. On this data, zero-shot loses mostly in the window a retailer most needs to get right. The SARIMA has two years of this retailer's own seasonality to work from. The pretrained model has to infer the ramp from the context window alone.
 
-By lead time, the picture is mixed rather than clean. On UK, Chronos-Bolt does better than SARIMA only 15–21 days ahead (0.626 vs 0.686) and is much worse 8–14 days ahead (0.735 vs 0.564). On rest of world, it's worse 1–7 days ahead (0.750 vs 0.683) and slightly better at every longer lead time.
+By lead time, the picture is mixed rather than clean. On UK, Chronos-Bolt does better than SARIMA only 15-21 days ahead (0.626 vs 0.686) and is much worse 8-14 days ahead (0.735 vs 0.564). On rest of world, it's worse 1-7 days ahead (0.750 vs 0.683) and slightly better at every longer lead time.
 
 ## When history is short
 
@@ -51,7 +51,7 @@ The more useful finding comes from giving every model only the last N days of hi
 | 112 days | **0.758** | 0.852 | 0.811 | 0.678 | 0.650 | **0.589** |
 | 56 days | 0.850 | 1.048 | **0.729** | 0.737 | 0.702 | **0.600** |
 
-SARIMA gets worse as history shrinks: on rest of world the fixed order goes from 0.584 to 0.737. Chronos-Bolt stays within 0.589–0.600 on rest of world. On UK it moves around (0.729 to 0.811) without a clear trend. At 56 days, Chronos-Bolt beats the better of the two SARIMAs on both series, by 0.121 on UK and 0.102 on rest of world.
+SARIMA gets worse as history shrinks: on rest of world the fixed order goes from 0.584 to 0.737. Chronos-Bolt stays within 0.589-0.600 on rest of world. On UK it moves around (0.729 to 0.811) without a clear trend. At 56 days, Chronos-Bolt beats the better of the two SARIMAs on both series, by 0.121 on UK and 0.102 on rest of world.
 
 Tuning is not a fix for short history. On rest of world the AIC search helps a little (0.702 against 0.737 at 56 days) but still loses to Chronos-Bolt. On UK it overfits: 0.852 at 112 days and 1.048 at 56 days, worse than the fixed order and, at 56 days, worse than seasonal-naive (0.910). Choosing an order by AIC on a few weeks of data rewards fitting noise.
 

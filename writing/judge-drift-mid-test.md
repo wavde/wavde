@@ -47,7 +47,7 @@ It's 2,000 replications per cell, seed `20261127`. `python scripts/judge_drift_s
 
 ## When the upgrade is harmless
 
-If the new judge shifts both arms the same way, the upgrade doesn't break anything under the null. With a more lenient judge on both arms and no true effect, every analysis has Type-I error between 0.048 and 0.051. A more accurate judge on both arms is the same (0.048–0.053), and it helps the analyses that use it: the pooled judge score's power rises to 0.910, from 0.866 with no upgrade. The estimate still means something different after the upgrade (+0.0231 instead of +0.0210 for a true +0.03, because the new judge attenuates less), but it isn't biased toward one arm.
+If the new judge shifts both arms the same way, the upgrade doesn't break anything under the null. With a more lenient judge on both arms and no true effect, every analysis has Type-I error between 0.048 and 0.051. A more accurate judge on both arms is the same (0.048-0.053), and it helps the analyses that use it: the pooled judge score's power rises to 0.910, from 0.866 with no upgrade. The estimate still means something different after the upgrade (+0.0231 instead of +0.0210 for a true +0.03, because the new judge attenuates less), but it isn't biased toward one arm.
 
 ## When it isn't
 
