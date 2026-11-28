@@ -6,7 +6,7 @@
 
 Don't ship on an LLM judge's side-by-side win rate. On public data where expert humans and GPT-4 judged the same comparisons, the judge's error depended on which model the humans preferred, which is exactly the arm-dependent error the earlier simulations warned about. Its win rate for the stronger model was above the experts' in **all 15** model pairs, by up to **+0.185**.
 
-The fix from the simulations holds up on real verdicts: PPI++ with human labels drawn at random kept its confidence intervals honest. But the real judge is a weaker shortcut than the simulations assumed. It correlated with expert verdicts at 0.14 to 0.56, against 0.69 for the simulated judge in loop 1, so PPI++ saved only **2–28%** of the human labels, not the 43% the simulated judge implies. **Budget for human labels as if the judge barely helps.**
+The fix from the simulations holds up on real verdicts: PPI++ with human labels drawn at random kept its confidence intervals honest. But the real judge is a weaker shortcut than the simulations assumed. It correlated with expert verdicts at 0.14 to 0.56, against 0.69 for the simulated judge in loop 1, so PPI++ saved only **2-28%** of the human labels, not the 43% the simulated judge implies. **Budget for human labels as if the judge barely helps.**
 
 ## The decision
 
@@ -64,7 +64,7 @@ In the known-answer check, with 200 human labels per pair:
 
 So PPI++ stays valid when the judge's error depends on the arm, as the simulations said. What it buys is smaller than they implied. PPI++ helps in proportion to how well the judge tracks the human verdicts:
 
-| | Judge–human correlation | Labels PPI++ saves (200 of 2,000) |
+| | Judge-human correlation | Labels PPI++ saves (200 of 2,000) |
 |---|---:|---:|
 | Loop 1's simulated judge (sensitivity = specificity = 0.85) | 0.69 | 43% |
 | MT-Bench, median pair | 0.35 | 11% |
@@ -85,7 +85,7 @@ Part of the low correlation is the humans, not the judge. Expert verdicts on a s
 ## When the conclusion breaks
 
 - **The two arms' outputs are indistinguishable to the judge,** such as a serving change with identical text. Then arm-dependent error can't arise, as loop 1 said.
-- **A judge validated on your own traffic** with judge–human agreement that doesn't depend on which arm humans prefer. This audit shows the property can't be assumed, not that every judge lacks it.
+- **A judge validated on your own traffic** with judge-human agreement that doesn't depend on which arm humans prefer. This audit shows the property can't be assumed, not that every judge lacks it.
 - **Much more informative judges.** If a current judge reaches a correlation near 0.7 with your human labels, loop 1 and loop 7's label budgets apply again.
 
 ## What would change my mind
@@ -97,7 +97,7 @@ Part of the low correlation is the humans, not the judge. Expert verdicts on a s
 
 1. **Don't ship on a judge-only win rate,** even from a strong judge. On MT-Bench, GPT-4 inflated the stronger model's win rate in 15 of 15 pairs and called a near tie (experts 0.509) for one model in every replication.
 2. **Anchor the judge with human labels drawn at random and analyse with PPI++.** On real verdicts it kept 0.930 to 0.956 coverage where the judge alone kept at most 0.005 in most pairs.
-3. **Size the label budget from the judge–human correlation measured on your own labels,** not from simulated judges. At the correlations seen here, plan for PPI++ to save about a tenth of the labels, not about half.
+3. **Size the label budget from the judge-human correlation measured on your own labels,** not from simulated judges. At the correlations seen here, plan for PPI++ to save about a tenth of the labels, not about half.
 4. **Expect more bias when the judge is related to a contestant.** It was +0.117 where GPT-4 judged itself, against +0.057 otherwise.
 
 ---

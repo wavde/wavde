@@ -9,7 +9,7 @@ When the ad platform's model chooses the audience, the creative mix and the paci
 - **Platform-reported numbers** are for within-policy pacing and day-to-day tuning only. They aren't incrementality.
 - **Budget changes** need a holdout at both budget levels: a two-cell budget-split lift test. A single lift test prices the budget it ran at, not the next dollar.
 - **Creative decisions** need a test that fixes the audience first and then randomizes the creative. The platform's own A/B test compares audiences.
-- **MMM with algorithm-paced spend**: when the MMM coefficient conflicts with a lift test, replace it with the lift result rather than averaging the two. In the simulation, using the lift test as a prior still left the ROI overstated by 48% at a spend–demand correlation of 0.6.
+- **MMM with algorithm-paced spend**: when the MMM coefficient conflicts with a lift test, replace it with the lift result rather than averaging the two. In the simulation, using the lift test as a prior still left the ROI overstated by 48% at a spend-demand correlation of 0.6.
 
 ## The decision
 
@@ -41,7 +41,7 @@ Even with random targeting, credited conversions are 2.5 times the true incremen
 
 ## A lift test prices the budget it ran at
 
-Sharp targeting serves the best prospects first, so each extra dollar reaches people who respond less. At sharpness 0.8, the true average iROAS at 10% reach is 1.10, but the marginal iROAS from 10% to 40% reach is 0.90, below break-even. Under random targeting the two are equal (marginal/average 1.00). For sharpness 0.5 and above, the marginal return is 0.81–0.85 of the average.
+Sharp targeting serves the best prospects first, so each extra dollar reaches people who respond less. At sharpness 0.8, the true average iROAS at 10% reach is 1.10, but the marginal iROAS from 10% to 40% reach is 0.90, below break-even. Under random targeting the two are equal (marginal/average 1.00). For sharpness 0.5 and above, the marginal return is 0.81-0.85 of the average.
 
 So the question "should we scale reach from 10% to 40%?" has a true answer of no. How often did each kind of evidence say yes?
 
@@ -83,7 +83,7 @@ At a correlation of 0.6, the MMM says ROI exceeds 1 in 100% of replications when
 ## Assumptions and the limits of synthetic data
 
 - **One mechanism at a time.** Real automated campaigns combine all four, and the platform's model drifts during a test.
-- **Chosen effect sizes.** The break-even cost in the budget test was placed between average and marginal uplift so the decision flips. With a different cost, the gap may not change the call. The size of the gap (marginal/average 0.81–0.85 at sharpness 0.5 and above) is the part that transfers.
+- **Chosen effect sizes.** The break-even cost in the budget test was placed between average and marginal uplift so the decision flips. With a different cost, the gap may not change the call. The size of the gap (marginal/average 0.81-0.85 at sharpness 0.5 and above) is the part that transfers.
 - **Clean ghost-ads holdouts.** The platform must log who it *would* have served, and holdout and treated users must not interfere. Many platforms offer only coarser holdouts.
 - **Scale.** The two-cell result uses 2,000,000 users per test. Smaller tests will separate average from marginal less reliably.
 - **A best-case MMM.** It's OLS with the true transforms. A Bayesian MMM that learns its transforms adds its own error. Calibration acts on one coefficient, and the lift window is assumed to measure the same effect the MMM estimates.
@@ -92,7 +92,7 @@ At a correlation of 0.6, the MMM says ROI exceeds 1 in 100% of replications when
 ## When the recommendation breaks
 
 - **Targeting isn't sharp.** Under random targeting, average and marginal iROAS match (0.71 and 0.71), so a single lift test does price a budget change.
-- **Spend isn't paced with demand.** At a spend–demand correlation of 0, the MMM is close to unbiased (+1%), so its coefficient needn't be replaced. The recommendation applies only when pacing is algorithmic.
+- **Spend isn't paced with demand.** At a spend-demand correlation of 0, the MMM is close to unbiased (+1%), so its coefficient needn't be replaced. The recommendation applies only when pacing is algorithmic.
 - **The lift test measures a different effect than the MMM.** If the effect changes over time or the lift window isn't representative, replacing the coefficient imports a different bias.
 - **The question is campaign-level.** If the decision is "keep campaign A or campaign B as the platform delivers them", per-arm holdouts are the right tool, and the audience-fixed test answers a question nobody asked.
 

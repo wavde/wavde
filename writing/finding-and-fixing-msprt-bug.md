@@ -62,7 +62,7 @@ It now runs on every push.
 
 1. **Known-answer tests catch typos. Property tests catch the bugs you're actually afraid of.** A "does the number look sensible?" test happily passed a 17%-false-positive implementation. A direct Type-I error simulation did not.
 2. **For statistical code, write the test that would fail on the property you care about.** The worry here was losing the always-valid guarantee, so the test measures that property directly.
-3. **Document the bug in the changelog.** See [`CHANGELOG.md`](https://github.com/wavde/experiment-toolkit/blob/main/CHANGELOG.md). Not because advertising a bug is fun, but because anyone running an older tag needs to know which release actually ships the corrected formula.
+3. **Document the bug in the changelog.** See [`CHANGELOG.md`](https://github.com/wavde/experiment-toolkit/blob/main/CHANGELOG.md). Advertising a bug isn't fun, but anyone running an older tag needs to know which release actually ships the corrected formula.
 
 ## The cost of peeking, as a reference
 

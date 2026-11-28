@@ -28,7 +28,7 @@ Run one loop at a time. Don't start the next one until the current one meets its
 
 One loop at a time, paced by the finish criteria rather than a calendar. Review this plan after every completed loop, or every six weeks if nothing has shipped, and cut scope if a loop has stalled.
 
-## Review after loops 1–4
+## Review after loops 1-4
 
 All four themes shipped, and each one met the finish criteria. No loop stalled, so nothing is cut.
 
@@ -50,7 +50,7 @@ All four themes shipped, and each one met the finish criteria. No loop stalled, 
 - At least one loop uses public, randomized data instead of a simulation.
 - Every evidence command gets a CI smoke run, a reduced-size run of the same pipeline, so a clean-install break is caught automatically.
 
-## Review after loops 5–7
+## Review after loops 5-7
 
 All three themes from the first review shipped and met the finish criteria. No loop stalled, so nothing is cut.
 
@@ -62,7 +62,7 @@ All three themes from the first review shipped and met the finish criteria. No l
 
 **What didn't**
 
-- The cost problem is only partly solved. Loop 7 cut the label budget by 5–32%, but a better judge saved more than any covariate, and the staggered-rollout question from theme 3 is still open.
+- The cost problem is only partly solved. Loop 7 cut the label budget by 5-32%, but a better judge saved more than any covariate, and the staggered-rollout question from theme 3 is still open.
 - Loop 3's recommendation, a holdout or staggered rollout instead of an opt-in comparison, has no evidence yet on which design to use or what each costs.
 - The LLM-judge loops all assume a fixed judge, and every retro flagged it.
 - CI smoke runs are still missing in causal-inference-playbook and demand-forecasting.
@@ -72,7 +72,7 @@ All three themes from the first review shipped and met the finish criteria. No l
 - Each loop names the previous loop's number it reproduces or revises, as loop 7 did.
 - Close the CI smoke gap in any repo a loop touches.
 
-## Review after loops 8–10
+## Review after loops 8-10
 
 All three round 3 themes shipped and met the finish criteria. No loop stalled.
 
@@ -155,7 +155,7 @@ Round 5 ran two consolidation items and then one loop, as the fourth review rank
 - Every evidence script states its full runtime next to its command.
 - A log row cites only merged PRs.
 
-Priority 1 is done (loop 13): on MT-Bench, GPT-4's errors depended on which model the experts preferred (agreement 0.823 against 0.221), PPI++ stayed valid on the real verdicts, and the real judge was much less informative than the simulated ones, so PPI++ saved 2–28% of labels rather than 43% ([experiment-toolkit#14](https://github.com/wavde/experiment-toolkit/pull/14)). The synthesis's judge row, label-budget pattern, replication section and limitations are updated. **Round 6 status:** complete. Priorities 1 and 2 done; priority 3 cut. Priority 2: the synthesis now has a row for quoting the lift of a creative a bandit picked, with the evidence from experiment-toolkit#10, and its decision rule names traffic the bandit never learned from. Next up: the sixth plan review, before any further loop.
+Priority 1 is done (loop 13): on MT-Bench, GPT-4's errors depended on which model the experts preferred (agreement 0.823 against 0.221), PPI++ stayed valid on the real verdicts, and the real judge was much less informative than the simulated ones, so PPI++ saved 2-28% of labels rather than 43% ([experiment-toolkit#14](https://github.com/wavde/experiment-toolkit/pull/14)). The synthesis's judge row, label-budget pattern, replication section and limitations are updated. **Round 6 status:** complete. Priorities 1 and 2 done; priority 3 cut. Priority 2: the synthesis now has a row for quoting the lift of a creative a bandit picked, with the evidence from experiment-toolkit#10, and its decision rule names traffic the bandit never learned from. Next up: the sixth plan review, before any further loop.
 
 **Priority 3 cut.** The loop needed one public dataset with all of: real human verdicts (not LLM-generated or constructed labels), LLM-judge verdicts on the same items from a 2024-or-later judge, outputs from current models, and a license that allows use, all downloadable without API calls or credentials. Each candidate checked on the Hugging Face Hub, and why it fails:
 
@@ -208,7 +208,7 @@ Priority 1 is done: loops 1, 5 and 7 now carry an update note pointing to the re
 2. **Judge drift during a test.** Decision: what happens to a judge-scored A/B test when the judge model is upgraded mid-test, and how should the analysis handle it? Builds on experiment-toolkit's `llm_judge`.
 3. **A second public randomized dataset.** Decision: does loop 6's finding (uplift concentrates in high-propensity users) hold for a different advertiser and channel? Candidate data: the Hillstrom email-marketing experiment.
 
-All three are done: theme 1 (loop 8), theme 2 (loop 9) and theme 3 (loop 10). See "Review after loops 8–10" above.
+All three are done: theme 1 (loop 8), theme 2 (loop 9) and theme 3 (loop 10). See "Review after loops 8-10" above.
 
 ## Round 2 themes (done)
 
@@ -278,13 +278,13 @@ The order reflects AI relevance and how much existing work each theme can reuse.
 ### Retro: Measurement in AI-mediated marketing
 
 - **Held up:** each tool was unbiased for the question it can answer. The ghost-ads holdout stayed within ±0.7% bias at every targeting sharpness, the two-cell budget split estimated marginal iROAS at 0.90 against a true 0.90 and never recommended an unprofitable scale-up, and the audience-fixed creative test declared no winner in 93% of replications when there was none.
-- **Didn't:** the mechanisms are switched on one at a time with chosen effect sizes, the ghost-ads holdouts are assumed clean, the two-cell result needs 2,000,000 users per test, and the MMM is a best-case OLS with known transforms. Using the lift test as a prior was weaker than expected: +48% ROI bias at a spend–demand correlation of 0.6.
-- **Next question:** all four themes are done, so the plan is due for its post-loop review before another loop starts. That review is in "Review after loops 1–4" above.
+- **Didn't:** the mechanisms are switched on one at a time with chosen effect sizes, the ghost-ads holdouts are assumed clean, the two-cell result needs 2,000,000 users per test, and the MMM is a best-case OLS with known transforms. Using the lift test as a prior was weaker than expected: +48% ROI bias at a spend-demand correlation of 0.6.
+- **Next question:** all four themes are done, so the plan is due for its post-loop review before another loop starts. That review is in "Review after loops 1-4" above.
 
 ### Retro: Offline evals vs online A/B
 
-- **Held up:** each offline correction removed the failure it targets, and the simulated means matched their closed-form values. Under mix shift, the raw offline judge shipped a change that hurts live traffic in 100% of replications and the reweighted readouts in 0–1%. Under a lenient judge, PPI++ cut false ships from 53% (reweighted) to 3%. The new CI smoke step (from the plan review) ran both evidence scripts on the first PR.
-- **Didn't:** the corrections are expensive and still can't see online-only costs. On a real win, shipping fell from 87% (raw) to 49% (reweighted) to 25% (PPI++). PPI++ power stayed at 21–23% from 5,000 to 20,000 prompts because 1,000 labels cap it. A latency cost was never stopped offline. Segments, traffic shares and the quality-to-online slope are all assumed known.
+- **Held up:** each offline correction removed the failure it targets, and the simulated means matched their closed-form values. Under mix shift, the raw offline judge shipped a change that hurts live traffic in 100% of replications and the reweighted readouts in 0-1%. Under a lenient judge, PPI++ cut false ships from 53% (reweighted) to 3%. The new CI smoke step (from the plan review) ran both evidence scripts on the first PR.
+- **Didn't:** the corrections are expensive and still can't see online-only costs. On a real win, shipping fell from 87% (raw) to 49% (reweighted) to 25% (PPI++). PPI++ power stayed at 21-23% from 5,000 to 20,000 prompts because 1,000 labels cap it. A latency cost was never stopped offline. Segments, traffic shares and the quality-to-online slope are all assumed known.
 - **Next question:** theme 2 of the review, a public-data check. On the Criteo uplift dataset, does ranking users by conversion propensity rather than uplift waste spend the way loop 4's simulation says?
 
 ### Retro: Propensity vs uplift targeting on real randomized data
@@ -301,7 +301,7 @@ The order reflects AI relevance and how much existing work each theme can reuse.
 
 ### Retro: Staggered rollout vs fixed holdout
 
-- **Held up:** it answered the question loop 3 left open, using loop 3's own adoption model. All three designs withheld 10% of user-weeks, and every estimate was centred on its truth with 93.6–95.9% coverage. The staggered rollout had the most precise short-run read (SE 0.0175 vs 0.0285), but it shipped a fading novelty effect in 100.0% of replications, against 4.7% for the fixed holdout. causal-inference-playbook now smoke-runs cases 07 and 08 in CI, which closes that repo's gap from the review.
+- **Held up:** it answered the question loop 3 left open, using loop 3's own adoption model. All three designs withheld 10% of user-weeks, and every estimate was centred on its truth with 93.6-95.9% coverage. The staggered rollout had the most precise short-run read (SE 0.0175 vs 0.0285), but it shipped a fading novelty effect in 100.0% of replications, against 4.7% for the fixed holdout. causal-inference-playbook now smoke-runs cases 07 and 08 in CI, which closes that repo's gap from the review.
 - **Didn't:** the hybrid design wasn't the compromise I expected. At equal cost, its 5% holdout shipped a flat effect only 63.1% of the time, against 90.9% for the fixed holdout. The model has one effect shape at a time, adoption at access, no interference, and an 8-week "long run". demand-forecasting still has no CI smoke run.
 - **Next question:** theme 2. What happens to a judge-scored A/B test when the judge model is upgraded mid-test?
 
@@ -325,8 +325,8 @@ The order reflects AI relevance and how much existing work each theme can reuse.
 
 ### Retro: Five classic case studies, re-read (off-plan)
 
-- **Held up:** one rule covered all five themes, the same one the plan reviews keep finding: randomize at the decision being made, and quote numbers only from that randomization. The new bandit simulation gave the artwork theme a known-answer check. With 20 variants all equal to the control and ±20% drift, the leader's raw lift claimed a false win in 100.0% of replications, a 20% evaluation slice the bandit never learned from in 1.7–2.0%, and a confirmation A/B in 1.6%. Two original links didn't match their labels and were replaced or dropped rather than cited.
-- **Didn't:** same-log off-policy estimators were worse than I expected. They fixed the drift (bias +12.6% to +3.8%) but not the winner's curse, and without drift DR was more biased than the raw comparison (+4.6% against +3.5%). The slice's SE was 6.4% against 2.8% for a confirmation A/B of similar size, and coverage fell to 0.910–0.930 with a thin or no propensity floor. The pricing and leadership sections reuse evidence built for other questions, the bandit is not contextual, and the essay's encouragement-design recommendation has no evidence of my own behind it.
+- **Held up:** one rule covered all five themes, the same one the plan reviews keep finding: randomize at the decision being made, and quote numbers only from that randomization. The new bandit simulation gave the artwork theme a known-answer check. With 20 variants all equal to the control and ±20% drift, the leader's raw lift claimed a false win in 100.0% of replications, a 20% evaluation slice the bandit never learned from in 1.7-2.0%, and a confirmation A/B in 1.6%. Two original links didn't match their labels and were replaced or dropped rather than cited.
+- **Didn't:** same-log off-policy estimators were worse than I expected. They fixed the drift (bias +12.6% to +3.8%) but not the winner's curse, and without drift DR was more biased than the raw comparison (+4.6% against +3.5%). The slice's SE was 6.4% against 2.8% for a confirmation A/B of similar size, and coverage fell to 0.910-0.930 with a thin or no propensity floor. The pricing and leadership sections reuse evidence built for other questions, the bandit is not contextual, and the essay's encouragement-design recommendation has no evidence of my own behind it.
 - **Next question:** this doesn't change round 5. It is consistent with [Which number supports which decision](writing/which-number-supports-which-decision.md), and the bandit result can join that map as a line ("pick and quote a creative a bandit chose") once its evidence is merged. Candidates this essay adds: an encouragement-design simulation (how weak can the first stage get at realistic uptake before IV is useless?) and off-policy evaluation of a contextual policy chosen on the same log.
 
 ### Retro: Canary-set drift monitor
@@ -338,5 +338,5 @@ The order reflects AI relevance and how much existing work each theme can reuse.
 ### Retro: Real-data judge audit (MT-Bench)
 
 - **Held up:** the first real-data check of the LLM-judge loops, with no API calls: public paired verdicts, downloaded at runtime and checksummed. The shared assumption replicated. GPT-4's win rate for the stronger model was above the experts' in 15 of 15 pairs (CI excludes zero in 9), and its agreement with experts was 0.823 when they preferred the stronger model against 0.221 when they preferred the weaker one. PPI++ with random human labels kept 0.930 to 0.956 coverage on the real verdicts, and the closed-form variance ratio matched the simulation.
-- **Didn't:** the simulated judges were too good. The real judge correlated with expert verdicts at 0.14 to 0.56 against 0.69 assumed, so PPI++ saved 2–28% of labels where loop 1's judge implies 43%, and every simulated label budget is optimistic. The data are 2023 models judged by a 2023 GPT-4, pairwise rather than per-output, and the resampling check treats the judged items as the population.
+- **Didn't:** the simulated judges were too good. The real judge correlated with expert verdicts at 0.14 to 0.56 against 0.69 assumed, so PPI++ saved 2-28% of labels where loop 1's judge implies 43%, and every simulated label budget is optimistic. The data are 2023 models judged by a 2023 GPT-4, pairwise rather than per-output, and the resampling check treats the judged items as the population.
 - **Next question:** round 6 priority 2: add the bandit result to the synthesis (done; see "Round 6 status" above). Priority 3 was cut because no suitable public dataset exists, so round 6 is complete and the sixth review is due before any further loop.

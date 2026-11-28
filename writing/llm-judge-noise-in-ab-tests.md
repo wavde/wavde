@@ -4,7 +4,7 @@
 
 ## The recommendation
 
-Don't ship on a naive judge-scored primary metric. If an LLM judge scores the primary metric, draw a random sample of human labels **within each arm** and analyse with PPI++, a per-arm control variate that uses the judge score as the covariate. Size the label budget from the judge–human correlation, not from the number of judged units. Accept the naive judge metric as primary only when the treatment cannot change what the judge sees. Otherwise keep it as a secondary or diagnostic metric.
+Don't ship on a naive judge-scored primary metric. If an LLM judge scores the primary metric, draw a random sample of human labels **within each arm** and analyse with PPI++, a per-arm control variate that uses the judge score as the covariate. Size the label budget from the judge-human correlation, not from the number of judged units. Accept the naive judge metric as primary only when the treatment cannot change what the judge sees. Otherwise keep it as a secondary or diagnostic metric.
 
 The reason, from a simulation with known ground truth: if the judge is 5 points more lenient on the treatment arm and the true effect is zero, the naive test rejects **15% of the time at 1,000 units per arm, 49% at 5,000, and 99% at 20,000**. More traffic makes it worse. PPI++ with 500 human labels per arm stays between 3.6% and 5.8% at every sample size.
 
@@ -116,7 +116,7 @@ All of this is synthetic, which is what makes the ground truth checkable. It is 
 
 ## The decision rule
 
-1. **A judge-scored metric is acceptable as primary only with human labels drawn at random within each arm**, analysed with PPI++ (or human labels alone). Estimate the judge–human correlation from those in-arm labels and size the label budget from it.
+1. **A judge-scored metric is acceptable as primary only with human labels drawn at random within each arm**, analysed with PPI++ (or human labels alone). Estimate the judge-human correlation from those in-arm labels and size the label budget from it.
 2. **A naive judge metric is acceptable as primary only if the treatment cannot change what the judge sees**, such as a pure serving or latency change with identical outputs. Even then, budget roughly `1/J²` more sample: 2.1x at 85% judge accuracy.
 3. **Otherwise the judge is a secondary or diagnostic metric.** Use it to explain a result, not to make the ship decision.
 

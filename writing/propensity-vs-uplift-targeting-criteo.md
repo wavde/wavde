@@ -72,7 +72,7 @@ That's why the uplift model's advantage is narrow here:
 | Conversions, propensity | 59.1% | 71.6% | 86.2% | 90.1% |
 | Conversions, uplift model | 53.1% | 68.8% | 80.4% | 85.1% |
 
-For visits, the uplift model wins clearly at 5–10% reach and roughly ties from 20% reach on. For rare conversions it doesn't beat propensity at any reach shown. The T-learner subtracts two noisy models of a 0.3% event, and the difference is mostly noise.
+For visits, the uplift model wins clearly at 5-10% reach and roughly ties from 20% reach on. For rare conversions it doesn't beat propensity at any reach shown. The T-learner subtracts two noisy models of a 0.3% event, and the difference is mostly noise.
 
 ## Assumptions and limitations
 
@@ -91,7 +91,7 @@ For visits, the uplift model wins clearly at 5–10% reach and roughly ties from
 ## What would change my mind
 
 - **The same check on other randomized advertising datasets, with uplift concentrated in low-propensity users.** That would change the recommendation from "test an uplift model first" to "replace propensity targeting". The first replication found neither pattern: on the e-mail experiment, uplift was spread across the customer base and neither score concentrated it much.
-- **A stronger uplift learner that beats propensity for conversions** on this data, by more than the fold standard errors (about 2 to 2.5 points of share at 5–10% reach).
+- **A stronger uplift learner that beats propensity for conversions** on this data, by more than the fold standard errors (about 2 to 2.5 points of share at 5-10% reach).
 - **Platform-side holdouts showing a marginal / average ratio near 1** at the reach changes a team actually makes. Then the average lift at current reach would be a usable budget guide.
 
 ## The decision rule

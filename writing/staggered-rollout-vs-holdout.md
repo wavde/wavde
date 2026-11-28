@@ -29,7 +29,7 @@ Three designs each withhold 10% of post-launch user-weeks:
 - **Staggered rollout:** 40% of users get access 2 weeks late.
 - **Hybrid:** 20% get access 2 weeks late, and 5% never get access.
 
-Each design is analysed with CUPED-adjusted contrasts (using each user's pre-launch average) for the **short run** (weeks 0–1) and, where possible, the **long run** (weeks 6–7). A **shape test** compares late and early weeks between users with access and holdout users. It's 1,000 replications per cell, seed `20261127`, and `python case-studies/08-rollout-vs-holdout/src/run.py` reproduces it in about a minute.
+Each design is analysed with CUPED-adjusted contrasts (using each user's pre-launch average) for the **short run** (weeks 0-1) and, where possible, the **long run** (weeks 6-7). A **shape test** compares late and early weeks between users with access and holdout users. It's 1,000 replications per cell, seed `20261127`, and `python case-studies/08-rollout-vs-holdout/src/run.py` reproduces it in about a minute.
 
 ![Holdout vs rollout](https://raw.githubusercontent.com/wavde/causal-inference-playbook/main/case-studies/08-rollout-vs-holdout/docs/hero.png)
 
@@ -40,12 +40,12 @@ Each estimate is centred on its truth, with coverage between 93.6% and 95.9%. Th
 | Design | Short-run SE | Long-run SE | Long run identified? |
 |---|---:|---:|---|
 | Fixed holdout (10%) | 0.0285 | 0.0285 | yes |
-| Staggered (40% two weeks late) | 0.0175 | — | no |
+| Staggered (40% two weeks late) | 0.0175 | n/a | no |
 | Hybrid (20% late + 5% holdout) | 0.0198 | 0.0393 | yes |
 
 *(SEs are from the flat-effect rows; other shapes are within 0.0002.)*
 
-For the same withheld budget, the staggered rollout's short-run SE is 39% smaller than the holdout's. A 40/60 split for two weeks uses the budget more efficiently than a 10/90 split for eight. But once week 2 arrives, everyone has access, so no one is left to compare against in weeks 6–7.
+For the same withheld budget, the staggered rollout's short-run SE is 39% smaller than the holdout's. A 40/60 split for two weeks uses the budget more efficiently than a 10/90 split for eight. But once week 2 arrives, everyone has access, so no one is left to compare against in weeks 6-7.
 
 ## What that does to the launch decision
 
