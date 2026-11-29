@@ -58,7 +58,7 @@ Next up: [contribution plan](contribution-plan.md). Thirteen loops are done: LLM
 
 ## Side projects
 
-- [**games**](https://github.com/wavde/games): twelve classic and logic-puzzle browser games in vanilla HTML/CSS/JS, with no build step. Generators, solvers, daily-seed puzzles. [Play →](https://wavde.github.io/games/)
+- [**games**](https://github.com/wavde/games): forty-three classic and logic-puzzle browser games in vanilla HTML/CSS/JS, with no build step. Generators, solvers, daily-seed puzzles. [Play →](https://wavde.github.io/games/)
 
 ## Elsewhere
 
