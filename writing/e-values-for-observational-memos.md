@@ -32,12 +32,12 @@ from experiment_toolkit import e_value
 # Observed RR = 1.40, 95% CI [1.15, 1.70]
 result = e_value(point_estimate=1.40, lower_ci=1.15)
 print(result)
-# E-value (point)=2.16, E-value (CI)=1.56
+# E-value (point)=2.148, E-value (CI)=1.565
 ```
 
 What the memo paragraph then looks like:
 
-> The observed risk ratio of 1.40 has an E-value of 2.16 at the point estimate and 1.56 at the lower bound of the 95% CI. An unmeasured confounder would need to be associated with both cohort assignment and the outcome with a risk ratio of at least 1.56, after accounting for the channel, device, and first-session controls, to move the lower bound to the null. The strongest measured confounder in this analysis has an outcome RR of roughly 1.3, so a hidden confounder at that scale would not be enough.
+> The observed risk ratio of 1.40 has an E-value of 2.15 at the point estimate and 1.57 at the lower bound of the 95% CI. An unmeasured confounder would need to be associated with both cohort assignment and the outcome with a risk ratio of at least 1.57, after accounting for the channel, device, and first-session controls, to move the lower bound to the null. The strongest measured confounder in this analysis has an outcome RR of roughly 1.3, so a hidden confounder at that scale would not be enough.
 
 The benchmark sentence is the part that earns the paragraph its keep. Reporting the E-value in isolation is easy to dismiss. Reporting it next to the strongest measured confounder gives the reader something concrete to compare against.
 

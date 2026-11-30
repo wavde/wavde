@@ -10,14 +10,14 @@ On a single user, that looks defensible. "The last thing they did was click bran
 
 ## The numbers
 
-The [MTA reproducer](https://github.com/wavde/paid-media-playbook/tree/main/case-studies/02-mta-comparison) generates 10k user journeys against a known DGP: display truly drives 28% of conversions, video 18%, paid-search 22%, brand-search 14%, organic 10%, direct 8%. Last-touch reports:
+The [MTA reproducer](https://github.com/wavde/paid-media-playbook/tree/main/case-studies/02-mta-comparison) generates 10k user journeys (seed 0) against a known DGP: display truly drives 28% of conversions, video 18%, paid-search 22%, brand-search 14%, organic 10%, direct 8%. Last-touch reports:
 
 | Channel | True share | LTA share | Error |
 |---|---|---|---|
-| display | 28% | **4.3%** | −24 pp |
-| video | 18% | **2.3%** | −16 pp |
-| brand-search | 14% | **25.3%** | +11 pp |
-| direct | 8% | **21.8%** | +14 pp |
+| display | 28% | **13.2%** | −15 pp |
+| video | 18% | **7.3%** | −11 pp |
+| brand-search | 14% | **25.5%** | +12 pp |
+| direct | 8% | **21.5%** | +13 pp |
 
 This is not a noisy Monte Carlo draw. The shape is structural: any channel whose job is to *create* intent gets its credit eaten by whichever channel *captures* the intent at the moment of conversion. Display and video create demand. Brand-search and direct reap it.
 
@@ -35,19 +35,19 @@ On the same 10k users:
 
 | Channel | True | LTA | Markov |
 |---|---|---|---|
-| display | 28% | 4.3% | **21.1%** |
-| video | 18% | 2.3% | **15.0%** |
-| brand-search | 14% | 25.3% | **17.4%** |
+| display | 28% | 13.2% | **21.1%** |
+| video | 18% | 7.3% | **15.0%** |
+| brand-search | 14% | 25.5% | **17.4%** |
 
-Markov still under-shoots display by ~7 pp because its first-order stationarity assumption smooths the real DGP's cohort dynamics. But the error band is now single-digit percentage points, not two-and-a-half decades.
+Markov still under-shoots display by ~7 pp because its first-order stationarity assumption smooths the real DGP's cohort dynamics. But its error is under 7 pp on every channel, against 11 to 15 pp for LTA on display, video, brand-search and direct.
 
-Shapley would be axiomatic-correct, but at N=10k users and seven channels it is badly behaved. Coalition-level conversion rates for rare combinations (display-without-search) have noisy marginals and the method collapses credit onto the coalitions it can see. In the reproducer, Shapley dumps most of the credit on paid-search. It stabilises at N ≥ 250k users and ≤ 6 channels, which is a real constraint when the paid media team wants a weekly readout.
+Shapley would be axiomatic-correct, but at N=10k users and six channels it is badly behaved. Coalition-level conversion rates for rare combinations (display-without-search) have noisy marginals and the method collapses credit onto the coalitions it can see. In the reproducer, Shapley dumps most of the credit on paid-search. It stabilises at N ≥ 250k users and ≤ 6 channels, which is a real constraint when the paid media team wants a weekly readout.
 
 ## What to do about it
 
 Three moves, in order of cost:
 
-1. **Report the delta.** Every LTA dashboard should carry a Markov column next to the LTA column. The first time a VP sees a 24 pp gap on display, the conversation is over.
+1. **Report the delta.** Every LTA dashboard should carry a Markov column next to the LTA column. The first time a VP sees display at 13.2% under LTA and 21.1% under Markov, an 8 pp gap, the conversation is over.
 2. **Never promote a channel on LTA alone.** If brand-search's LTA CPA looks great, that is consistent with (a) brand-search being genuinely efficient and (b) display paying the bill. You cannot distinguish those with LTA.
 3. **Calibrate against an experiment.** A geo holdout or conversion-lift test on display once a year tells you which story is true. If incrementality confirms display is efficient and LTA says it isn't, the stack is wrong, not the channel.
 

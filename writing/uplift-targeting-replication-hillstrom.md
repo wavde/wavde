@@ -66,7 +66,7 @@ These are explanations, not tested claims. Two datasets can show that loop 6's f
 
 ## What the data can't say
 
-- **Conversions.** Sending any e-mail produced only about 212 incremental conversions. Every conversion share has an SE of 5 points or more, and most conversion ratios are not estimable. Nothing here should be read as a conversion result.
+- **Conversions.** Sending any e-mail produced only about 212 incremental conversions. Below full reach, conversion shares have SEs of 3 to 8 points, and most conversion ratios are not estimable. Nothing here should be read as a conversion result.
 - **A small dataset.** 64,000 customers is enough for visit shares to about ±2 points, not for fine comparisons between models.
 - **Simple models.** A stronger uplift learner might do better. Published work on this dataset reports modest gains, not a large gap.
 - **Two datasets.** That is enough to show a finding doesn't generalise, but not enough to map when it does.

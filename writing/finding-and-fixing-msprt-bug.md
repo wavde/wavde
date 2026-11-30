@@ -4,7 +4,7 @@ _Drafted April 2026. Part of [experiment-toolkit](https://github.com/wavde/exper
 
 ## TL;DR
 
-A first cut of an mSPRT (mixture Sequential Probability Ratio Test) always-valid p-value shipped in the package. It looked correct. Smoke tests passed. The formula matched my notes. Under the null, it still rejected at roughly **17% when the nominal alpha was 5%**. The bug was a factor-of-two in the prior-scaling term. This post walks through how the bug was caught and what changed to keep that class of error from shipping again.
+A first cut of an mSPRT (mixture Sequential Probability Ratio Test) always-valid p-value shipped in the package. It looked correct. Smoke tests passed. The formula matched my notes. Under the null, it still rejected far too often: the changelog recorded roughly **17% when the nominal alpha was 5%**, and rebuilding the slip today gives about 15 to 16%. The bug was a missing factor of two in the variance that scales the prior. This post walks through how the bug was caught and what changed to keep that class of error from shipping again.
 
 ## Why mSPRT
 
@@ -23,7 +23,7 @@ where `δ̂` is the observed effect, `σ` is the per-observation SD, `n` is per-
 
 ## The bug
 
-An earlier draft had the prior-scaling term as `τ²/2` instead of `τ²` in the `V + τ²` denominator. A small algebra slip. Three hand-picked unit tests did not catch it because the output was still a number in `[0, 1]` that moved in the expected direction as `n` grew.
+The draft itself isn't in the repo. The slip that fits the record, and the one I rebuilt here, is `V = σ²/n`, the variance of one arm's mean, instead of `V = 2σ²/n`, the variance of the difference between two arms. A small algebra slip. `V` sets how the prior is weighed against the data in every term, so the changelog files it as an off-by-2 in the prior scaling. A slip in `τ` alone couldn't do this: any fixed prior gives a valid test, and halving `τ²` makes this one more conservative (0.9% in the harness below). Three hand-picked unit tests did not catch it because the output was still a number in `[0, 1]` that moved in the expected direction as `n` grew.
 
 ## How it was caught
 
@@ -33,48 +33,56 @@ The test that caught it is a **Type-I error simulation** and now lives in CI:
 2. At each sample size along the trajectory, compute the mSPRT p-value.
 3. For an always-valid test, the fraction of trajectories that *ever* dip below alpha should be at most alpha.
 
-Against the buggy implementation, that fraction came out near **17% at alpha = 0.05**. The corrected implementation hovers at 3 to 4%, comfortably below alpha. Always-valid tests are conservative by construction; that gap is expected.
+Against the original draft, the changelog recorded that fraction near **17% at alpha = 0.05**. With the rebuilt slip, `V = σ²/n`, the test below rejects in 15.75% of trajectories. The corrected implementation rejects in 0.75% (3 of 400), comfortably below alpha. Always-valid tests are conservative by construction; that gap is expected. [`evidence/finding-and-fixing-msprt-bug.py`](evidence/finding-and-fixing-msprt-bug.py) reproduces every rate in this post.
 
 ```python
 # tests/test_toolkit.py
 def test_msprt_always_valid_type1_error():
-    rng = np.random.default_rng(0)
-    n_trials = 2000
-    n_max = 5000
-    alpha = 0.05
+    """Under the null and peeking at every step, the always-valid p-value must
+    control Type-I error at any stopping time. With a fixed (known) sigma the
+    only randomness is the data, so the cumulative rejection rate should sit
+    comfortably below alpha."""
+    rng = np.random.default_rng(42)
+    n_trials = 400
+    sigma = 1.0  # known/fixed; the prior tau is fixed in advance too
     rejections = 0
     for _ in range(n_trials):
-        # H0: both arms drawn from N(0, 1); no true effect.
-        x = rng.normal(size=n_max)
-        y = rng.normal(size=n_max)
-        for n in range(100, n_max + 1, 100):
-            delta_hat = x[:n].mean() - y[:n].mean()
-            p = msprt_pvalue(delta_hat, sigma=1.0, n_per_arm=n, tau=0.05)
-            if p < alpha:
-                rejections += 1
+        max_n = 2000
+        treatment = rng.normal(0, sigma, size=max_n)
+        control = rng.normal(0, sigma, size=max_n)
+        rejected = False
+        for n in range(50, max_n + 1, 50):
+            delta = treatment[:n].mean() - control[:n].mean()
+            p = msprt_pvalue(delta, sigma, n, tau=0.1)
+            if p < 0.05:
+                rejected = True
                 break
-    assert rejections / n_trials <= alpha + 0.015  # small Monte Carlo slack
+        if rejected:
+            rejections += 1
+    # Always-valid guarantee bounds this by alpha=0.05 at every stopping time;
+    # allow a little Monte-Carlo slack over 400 trials.
+    assert rejections / n_trials < 0.06
 ```
 
 It now runs on every push.
 
 ## Lessons
 
-1. **Known-answer tests catch typos. Property tests catch the bugs you're actually afraid of.** A "does the number look sensible?" test happily passed a 17%-false-positive implementation. A direct Type-I error simulation did not.
+1. **Known-answer tests catch typos. Property tests catch the bugs you're actually afraid of.** A "does the number look sensible?" test happily passed an implementation with a false-positive rate above 15%. A direct Type-I error simulation did not.
 2. **For statistical code, write the test that would fail on the property you care about.** The worry here was losing the always-valid guarantee, so the test measures that property directly.
 3. **Document the bug in the changelog.** See [`CHANGELOG.md`](https://github.com/wavde/experiment-toolkit/blob/main/CHANGELOG.md). Advertising a bug isn't fun, but anyone running an older tag needs to know which release actually ships the corrected formula.
 
 ## The cost of peeking, as a reference
 
-The same simulation harness against H0, with one-look and naive-peeking variants:
+A larger harness against H0: 2,000 null experiments (`numpy.random.default_rng(0)`), N(0, 1) outcomes, up to 5,000 users per arm, `tau = 0.05` for mSPRT, with one-look and naive-peeking variants:
 
 | Test | Type-I error |
 |---|---|
 | Fixed-horizon z-test (one look at n=5000) | ~5% |
-| Naive z-test, peeking every 100 users | ~26% |
-| mSPRT, peeking every 100 users | ~3% |
+| Naive z-test, peeking every 100 users | ~32% |
+| mSPRT, peeking every 100 users | ~1.4% |
 
-Peeking at the naive test roughly quintuples the false-positive rate. mSPRT holds the guarantee.
+Peeking at the naive test raises the false-positive rate more than sixfold. mSPRT holds the guarantee. In the same harness the draft's `V = σ²/n` slip rejects 15.45% of the time.
 
 ## Try it
 
