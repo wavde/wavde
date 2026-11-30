@@ -26,7 +26,7 @@ Three estimators are compared: the naive difference in mean judge score, the dif
 theta_hat = mean_lab(Y) - lam * (mean_lab(S) - mean_unlab(S))
 ```
 
-where `Y` is the human label, `S` the judge score, and `lam` is tuned to minimise variance. If that looks like CUPED with the judge score as the covariate, it is (Chaganty, Mussmann, Liang 2018 make the same point for NLG evaluation). It is unbiased for any judge, good or bad, because the labeled units are a random sample of the arm. Every simulated number in the results file is printed next to its closed-form value, and the two agree throughout. Seed `20261126`; `python scripts/llm_judge_sim.py` reproduces all of it.
+where `Y` is the human label, `S` the judge score, and `lam` is tuned to minimise variance. If that looks like CUPED with the judge score as the covariate, it is (Chaganty, Mussmann, Liang 2018 make the same point for NLG evaluation). It is unbiased for any judge, good or bad, because the labeled units are a random sample of the arm. Most simulated numbers in the results file are printed next to their closed-form values and agree within Monte Carlo error. The largest gap is the lenient-judge naive Type-I at 5,000 units per arm: 0.552 against 0.527, about two Monte Carlo SEs. Seed `20261126`; `python scripts/llm_judge_sim.py` reproduces all of it.
 
 ![LLM-as-judge simulation](https://raw.githubusercontent.com/wavde/experiment-toolkit/main/docs/llm_judge.png)
 
@@ -88,7 +88,7 @@ The label budget, not the judged traffic, is the binding constraint. Holding jud
 
 The saving sits a little below corr² (0.81 against 76%; 0.15 against 13%), which is the CUPED `1 - rho²` logic with a finite pool of judged units. A good judge makes labeling about four times cheaper. A mediocre one barely helps. At 0.85 accuracy, a +0.03 effect needs about 2,400 labels per arm, or about 12% of 20,000 judged units.
 
-*Update after the [real-judge audit](real-judge-audit-mt-bench.md): on public MT-Bench data, GPT-4's verdicts correlated with expert verdicts at 0.14 to 0.56 (median 0.35), not 0.69. That puts a real judge at or below the 0.70 row above (correlation 0.39, a 13% saving), so read the 0.85 and 0.95 rows as optimistic. The same goes for the `1/J²` inflation of the naive metric: a weaker judge needs more sample, not less. Size the budget from the correlation you measure on your own in-arm labels, as rule 1 says. The audit also confirmed the main finding on real data: GPT-4's errors depended on which model the experts preferred.*
+*Update after the [real-judge audit](real-judge-audit-mt-bench.md): on public MT-Bench data, GPT-4's verdicts correlated with expert verdicts at 0.14 to 0.56 (median 0.35), not 0.69. That puts a typical real judge (median 0.35) below the 0.70 row above (correlation 0.39, a 13% saving). Even the best pair (0.56) is below the 0.80 row (0.59). So read the 0.85 and 0.95 rows as optimistic. The same goes for the `1/J²` inflation of the naive metric: a weaker judge needs more sample, not less. Size the budget from the correlation you measure on your own in-arm labels, as rule 1 says. The audit also confirmed the main finding on real data: GPT-4's errors depended on which model the experts preferred.*
 
 ## Assumptions and limitations
 

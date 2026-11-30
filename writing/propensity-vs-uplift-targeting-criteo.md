@@ -35,7 +35,7 @@ On a seeded half of the data I fit two simple models (ridge logistic regression 
 - a **propensity** model, `P(outcome | treated, x)`, which is what a platform optimizing for outcomes learns;
 - a **T-learner uplift** model, which subtracts a second model fit on the control group.
 
-On the other half I rank users by each score and read out every reach level against its own randomized control. Standard errors come from 20 folds of the test half. Seed `20261127`; `python case-studies/07-criteo-uplift/src/run.py` downloads the data (SHA-256 verified) and reproduces everything in about a minute.
+On the other half I rank users by each score and read out every reach level against its own randomized control. Standard errors come from 20 folds of the test half. Seed `20261127`; `python case-studies/07-criteo-uplift/src/run.py` downloads the data (about 300 MB on the first run, SHA-256 verified) and then reproduces everything in about a minute.
 
 ## What replicated
 
@@ -72,7 +72,7 @@ That's why the uplift model's advantage is narrow here:
 | Conversions, propensity | 59.1% | 71.6% | 86.2% | 90.1% |
 | Conversions, uplift model | 53.1% | 68.8% | 80.4% | 85.1% |
 
-For visits, the uplift model wins clearly at 5-10% reach and roughly ties from 20% reach on. For rare conversions it doesn't beat propensity at any reach shown. The T-learner subtracts two noisy models of a 0.3% event, and the difference is mostly noise.
+For visits, the uplift model wins clearly at 5-10% reach and roughly ties from 30% reach on (at 20% it is still 3.8 points ahead, 76.0% against 72.2%). For rare conversions it doesn't beat propensity at any reach shown. The T-learner subtracts two noisy models of a 0.3% event, and the difference is mostly noise.
 
 ## Assumptions and limitations
 

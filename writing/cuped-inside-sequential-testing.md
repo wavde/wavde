@@ -9,7 +9,7 @@ The variance-reduction folklore in online experimentation is largely two techniq
 1. **CUPED** (Deng et al., 2013): subtract the part of the outcome predicted by a pre-experiment covariate. The residual has lower variance, and the sample-size requirement scales by `(1 - rho^2)`.
 2. **Sequential testing** (Johari, Pekelis, Walsh, 2015): use an always-valid p-value like mSPRT so stakeholders can look at the number whenever they want. The expected stopping time is generally shorter than a fixed-horizon test at the same alpha and power.
 
-Each one on its own can cut experiment duration meaningfully. The natural question is whether they compose: if the outcome has a pre-experiment covariate with `rho = 0.7` and mSPRT is running with `tau = sigma`, do you get both savings at once, or does one eat the other?
+Each one on its own can cut experiment duration meaningfully. The natural question is whether they compose: if the outcome has a pre-experiment covariate with `rho = 0.7` and mSPRT is running with a prior `tau` fixed before the test, do you get both savings at once, or does one eat the other?
 
 ## Why they compose
 
@@ -42,7 +42,7 @@ theta = compute_theta(
 for n in (5_000, 10_000, 25_000, 50_000):
     p = msprt_cuped_pvalue(
         y_t=y_t, y_c=y_c, x_t=x_t, x_c=x_c,
-        n_per_arm=n, tau=1.0, theta=theta,
+        n_per_arm=n, tau=0.05, theta=theta,  # tau fixed in advance, from the MDE
     )
     if p < 0.05:
         print(f"Stop at n={n}, p={p:.4f}")
@@ -53,15 +53,16 @@ The function applies the CUPED centring (`theta * (X - X_pooled_mean)`), compute
 
 ## Rough magnitude
 
-In a simulation with `rho = 0.8` and a true lift of 0.05 standard deviations:
+In a simulation with `rho = 0.8` and a true lift of 0.05 standard deviations: 2,000 replications (`numpy.random.default_rng(0)`), `tau = 0.05`, `theta` frozen on the first 500 users per arm, and a peek every 100 users per arm from 500 on, using `msprt_cuped_pvalue` from experiment-toolkit 0.3.1. The fixed-horizon rows are `sample_size_for_mde` at 80% power. Every replication stopped by 40,000 users per arm. [`evidence/cuped-inside-sequential-testing.py`](evidence/cuped-inside-sequential-testing.py) reproduces the table and the numbers under it.
 
-| Test | Median stopping n per arm |
+| Test | n per arm (median stopping n for mSPRT) |
 |---|---|
 | Fixed-horizon z-test | 6,280 |
-| mSPRT (plain) | 4,100 |
-| mSPRT + CUPED | 1,500 |
+| Fixed-horizon z-test + CUPED | 2,261 |
+| mSPRT (plain) | 6,000 |
+| mSPRT + CUPED | 2,300 |
 
-The sequential test alone saves roughly a third against the fixed-horizon baseline. CUPED alone would save about `1 - (1 - 0.64) = 64%` of the fixed-horizon sample. Compounded, the median stopping sample is about a quarter of the fixed-horizon requirement, with full peeking validity. In calendar time, that is the difference between a one-month experiment and a one-week one.
+The sequential test alone barely moves the median here: 6,000 against 6,280. What it buys is the right to look. A quarter of runs stopped by 3,800 users per arm, and a quarter needed more than 9,300. CUPED's `1 - rho^2 = 0.36` carries through almost exactly: the median stop fell from 6,000 to 2,300, 38% of the plain test. Compounded, the median stopping sample is about 37% of the fixed-horizon requirement, with full peeking validity. That is CUPED's saving kept intact under peeking, not a second saving on top of it. In calendar time, a four-week fixed test becomes about a week and a half.
 
 ## When this backfires
 
@@ -71,7 +72,7 @@ Standard CUPED pitfalls still apply.
 - **Covariate correlated with the treatment effect, not just the outcome.** If `X` predicts *how big* the effect is (not just the level of `Y`), a single `theta` can bias the estimate. De-mean `theta` by arm, or use a method that models the heterogeneity.
 - **Non-stationary user mix.** If the users who arrive later in the experiment have systematically different `X`, the pooled mean drifts and a frozen `theta` becomes stale. Re-estimating `theta` on a fresh holdout window (not on the peeking stream) is the clean response.
 
-The sequential-test knob to watch is `tau`. Setting `tau` much larger than the true effect under-powers the test; setting it much smaller gives up optimality. `tau = sigma` on the adjusted outcome is a sensible default and is what the helper uses when `tau` is not specified.
+The sequential-test knob to watch is `tau`. Setting `tau` much larger than the true effect under-powers the test; setting it much smaller gives up optimality. Since experiment-toolkit 0.3.0, `tau` is required. The old default, the SD of the adjusted outcome, made the prior depend on the data and broke the always-valid guarantee. Set `tau` before the test, from the minimum detectable effect.
 
 ## The take-home
 

@@ -21,9 +21,9 @@ Data scientist at Microsoft. I like to find out what actually moved the number: 
 
 ## Repositories
 
-- [**experiment-toolkit**](https://github.com/wavde/experiment-toolkit): a small, typed, tested Python package on [PyPI](https://pypi.org/project/experiment-toolkit/) (0.3.0) for A/B tests, including tests scored by an LLM judge.
+- [**experiment-toolkit**](https://github.com/wavde/experiment-toolkit): a small, typed, tested Python package on [PyPI](https://pypi.org/project/experiment-toolkit/) (0.3.1) for A/B tests, including tests scored by an LLM judge.
 - [**causal-inference-playbook**](https://github.com/wavde/causal-inference-playbook): eight worked case studies, from CUPED and synthetic control to opt-in AI features, each with a memo.
-- [**paid-media-playbook**](https://github.com/wavde/paid-media-playbook): eight case studies on paid-media measurement, with decision memos.
+- [**paid-media-playbook**](https://github.com/wavde/paid-media-playbook): eight case studies on paid-media measurement, with decision memos, plus a guide to choosing the method.
 - [**demand-forecasting**](https://github.com/wavde/demand-forecasting): daily demand forecasting with an honest backtest, plus a pretrained-forecaster comparison.
 - [**product-analytics-deepdive**](https://github.com/wavde/product-analytics-deepdive): SQL-first product analytics case studies and an AI-analyst reliability study.
 - [**analytics-sandbox**](https://github.com/wavde/analytics-sandbox): 18 SQL problems with production framing.

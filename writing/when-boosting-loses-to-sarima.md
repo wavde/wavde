@@ -43,7 +43,7 @@ None of this means boosting is bad. It means it was the wrong tool for *this* sh
 
 Three evaluation choices did the real work:
 
-- **A seasonal-naive baseline, not a flat mean.** Against a naive last-value or a mean, almost anything looks brilliant. The honest bar for a weekly series is "last week, same day." Three of four models clearing it, and one failing to, is informative precisely because the bar is high.
+- **A seasonal-naive baseline, not a flat mean.** Against a naive last-value or a mean, almost anything looks brilliant. The honest bar for a weekly series is "last week, same day." Two of the three models clearing it, and one failing to, is informative precisely because the bar is high.
 - **MASE as the headline.** Mean Absolute Scaled Error divides your error by the in-sample seasonal-naive error, so **1.0 is the baseline by construction**: below 1 you've added value, above 1 you've subtracted it. It's scale-free and reads the same across series, unlike RMSE, and it doesn't blow up on the near-zero Saturdays the way MAPE would.
 - **Rolling-origin cross-validation, leakage-checked.** Six consecutive 28-day windows, each model trained only on data before its window. Every lag and rolling feature is shifted at least one day, so a row dated *t* never sees *t* or later. That property is unit-tested, not just asserted in prose. A single random train/test split would have leaked future seasonality into the past and quietly flattered every model.
 

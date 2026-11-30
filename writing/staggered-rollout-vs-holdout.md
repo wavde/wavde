@@ -90,7 +90,7 @@ The hybrid looks like the best of both: an early, precise read from the delayed 
 
 ## The decision rule
 
-1. **If the launch decision depends on the long-run effect, keep a fixed holdout for the whole window.** At equal cost it made the best launch call in every shape except flat, and it is the only design here that can test whether the effect changed.
+1. **If the launch decision depends on the long-run effect, keep a fixed holdout for the whole window.** At equal cost it made the best call on the learning effect (shipped 87.5%, against 76.4% and 62.6%), and on novelty it shipped 4.7% against 3.6% for the hybrid and 100% for the staggered rollout. Its shape test is also the most powerful: it flagged the novelty decline in 76.7% of replications, against 50.5% for the hybrid. The staggered rollout can't run that test at all.
 2. **Don't ship an AI feature on a staggered rollout alone.** It measures the first weeks of exposure, which is where novelty lives. It shipped a fading effect every time.
 3. **Use a hybrid only if an early readout is worth about a third of the long-run power.** At equal cost, its long-run SE was 0.0393 against 0.0285.
 

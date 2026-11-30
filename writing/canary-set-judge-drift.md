@@ -44,7 +44,7 @@ Alarm rates by the end of the test (median days after the change, for judge drif
 | Judge drifts on treatment only (gradual) | 0.363 (12) | 0.043 (8) | 0.022 | 0.543 (12) |
 | True quality falls, judge unchanged | 1.000 | 0.032 | 0.019 | 0.021 |
 
-**The canary is specific by construction.** Stored outputs don't get worse when live quality does, so the quality drop left the canary at 0.021, the same as no change. The score monitor fired every time. That's the difference between "something changed, go find out what" and "the judge changed".
+**The canary is specific by construction.** Stored outputs don't get worse when live quality does, so the quality drop left the canary at 0.021, no higher than with no change (0.028). The score monitor fired every time. That's the difference between "something changed, go find out what" and "the judge changed".
 
 **It's more powerful, not faster.** On treatment-only drift the canary caught 0.932 against 0.838, and on gradual drift 0.543 against 0.363. But the median delay was the same: 6 days for a step, 12 for gradual. Both compare a 7-day window with a 7-day reference, and that window, not the data source, sets the delay.
 

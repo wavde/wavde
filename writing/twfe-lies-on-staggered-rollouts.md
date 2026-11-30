@@ -14,7 +14,7 @@ and read the `treated_post` coefficient as "the average treatment effect." For a
 
 Then Goodman-Bacon (2021) and de Chaisemartin & D'Haultfoeuille (2020) showed, from different angles, the same uncomfortable thing: when treatment effects vary across cohorts or evolve over time, the TWFE coefficient is a weighted average of underlying 2×2 DiDs, and some of those weights can be negative. Already-treated units act as *controls* for later-treated cohorts. A growing true effect in the March cohort can partly cancel a real effect in the November cohort.
 
-This isn't a small correction. In a three-cohort simulation with true static effects of 1, 3, and 5, TWFE tends to return something near 1.8 when the equal-weighted truth is 3. That gap is big enough to flip which variant looks better in a writeup.
+How much this matters depends on whether the effect moves. I ran `simulate_staggered_panel` from experiment-toolkit with its defaults: three cohorts of 15 units treated at periods 6, 10 and 14 with effects 1, 3 and 5, 20 never-treated units and 20 periods. TWFE is the regression above fitted by OLS, CS is `cs_staggered_att`, and the averages are over seeds 0 to 199 ([`evidence/twfe-lies-on-staggered-rollouts.py`](evidence/twfe-lies-on-staggered-rollouts.py) reproduces them). With static effects, TWFE averaged 3.01. That is the plain average of 1, 3 and 5, but not the equal-weighted average over (cohort, period) cells, 2.47, because the early cohort has more post periods. CS averaged 2.49. TWFE's weights aren't the ones you'd choose, but with static effects they are all positive (Goodman-Bacon 2021). Now let each effect grow by 0.5 per period since treatment. The cell-weighted truth is 4.98 and the cohort averages are 4.25, 5.25 and 6.25. TWFE averaged 4.29, barely above the smallest cohort's effect. CS averaged 5.00. A gap of 0.7 is big enough to flip which variant looks better in a writeup.
 
 ## What CS does differently
 
@@ -38,8 +38,10 @@ res = cs_staggered_att(
 )
 
 print(res)
-# CS(overall ATT=+3.02, 95% CI [+2.61, +3.43], n_units=75, boot=500)
+# CS(overall ATT=+2.810, 95% CI [+2.399, +3.220], n_units=65, boot=500)
 ```
+
+The cell-weighted truth on this panel is 2.47, inside the interval.
 
 Standard errors come from a unit-level cluster bootstrap: resample units with replacement and recompute every `ATT(g, t)` on each replicate. The pedagogy here is easier than the code. A proper CS standard error has to respect both within-unit correlation across time and the shared control group, and a cluster bootstrap handles both without asking you to write out an analytic sandwich.
 

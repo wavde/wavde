@@ -182,7 +182,7 @@ Round 6 ran one real-data loop, one consolidation item and one cut, as the fifth
 **What didn't**
 
 - Loop 13 also showed that the simulated judges were too informative (correlation 0.69 assumed, 0.14 to 0.56 on MT-Bench), but only the synthesis said so. Loops 1, 5 and 7 still quoted label budgets and power for the simulated judge with no pointer to the real-data result. A reader landing on one of those essays would take the optimistic numbers at face value.
-- The profile calls experiment-toolkit a package "on PyPI", but PyPI has 0.2.0 and every module from loops 1 to 13 is on main only (0.3.0, unreleased). A reviewer who installs it from PyPI can't run any of the evidence.
+- The profile calls experiment-toolkit a package "on PyPI", but PyPI has 0.2.0 and every module from loops 1 to 13 is on main only (0.3.0, unreleased). A reviewer who installs it from PyPI can't run any of the evidence. *(Update, 2026-11-29: no longer true. 0.3.0 was published to PyPI on 2026-11-28 (UTC), with all 12 modules.)*
 - New simulation loops now add less than they did. Nine of the thirteen loops are simulations of one mechanism at a time. The last two simulation loops confirmed loop 9's labeling rule (loop 11) and refined drift diagnosis (loop 12) rather than changing what a team does with the readout. The binding gaps are real data and how the existing work is read, not more coverage.
 
 **Candidates weighed and rejected**
