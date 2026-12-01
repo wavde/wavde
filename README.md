@@ -1,4 +1,4 @@
-Data scientist at Microsoft. I like to find out what actually moved the number: experiments and causal inference for AI features, paid media, and forecasts. Most projects check the method against a known answer and end with a decision rule.
+I work at Microsoft and like to find out what actually moved the number. Most projects here check the method against a known answer and end with a decision rule.
 
 > When someone shows you a number about an AI feature, ask two questions before acting on it: what was randomized, and who labeled the outcome?
 >
